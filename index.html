@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent student proposal for clearer, more accountable building-energy reporting on the National Petascale Computing Facility dashboard.">
+  <title>NPCF Energy Tile: A Proposed Redesign</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">A dashboard usability proposal</p>
+      <h1>NPCF Energy Tile: A Proposed Redesign</h1>
+      <p class="ask">Could the dashboard team replace missing or invalid energy readings with an explicit “Not metered” state and a clear explanation of who is responsible and when reporting will resume?</p>
+      <p class="byline">Neev Makin · December 1, 2026 · <strong>Independent student proposal; not affiliated with or endorsed by F&amp;S.</strong></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="compare" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Current tile vs. proposed tile</h2>
+      <div class="compare-grid">
+        <figure class="panel panel--current">
+          <div class="panel-heading">
+            <p class="eyebrow">As captured · Nov. 15, 2026</p>
+            <h3>Current NPCF dashboard</h3>
+          </div>
+          <img src="assets/npcf-2026-11-15.png" width="1568" height="727" alt="Capture of the NPCF Building Energy Dashboard on November 15, 2026. Two unlabeled gray tiles read “Coming Soon...”. The Building Demand tile shows NaN kBTU/hr and “NaN% above the average of the last 30 days.” The Building Energy tile shows 173,494 kBTU on a green gauge against a 3,767,302 kBTU average, with “-95.4% below” printed in green.">
+          <figcaption>Current NPCF dashboard, captured Nov. 15, 2026; the Building Energy tile is at far right. Source: <a href="https://uesdash.fs.illinois.edu/dashboard.html?building=B1244" target="_blank" rel="noopener">uesdash.fs.illinois.edu/dashboard.html?building=B1244</a></figcaption>
+        </figure>
+
+        <figure class="panel panel--proposed">
+          <div class="panel-heading">
+            <p class="eyebrow">Proposed interaction</p>
+            <h3>Redesigned energy tile</h3>
+          </div>
+          <div class="tile" id="tile" data-state="none">
+            <div class="tile-header">
+              <h3>Building Energy</h3>
+              <span class="tile-header-meta">
+                <span class="marker marker--header" data-callout="3" aria-hidden="true">3</span>
+                <span class="status-tag" id="status-tag">Not metered</span>
+              </span>
+            </div>
+            <div class="tile-body" id="tile-body">
+              <span class="tile-value" id="tile-value">No data</span>
+              <span class="tile-unit" id="tile-unit" hidden>kBTU</span>
+              <span class="marker marker--body" data-callout="1" aria-hidden="true">1</span>
+            </div>
+            <p class="tile-compare" id="tile-compare">Comparison unavailable: no measured value.</p>
+            <div class="ramp-wrap" id="ramp-wrap" role="img" aria-label="Energy-use scale from lower to higher use. No position is shown because there is no measured value.">
+              <div class="ramp">
+                <span class="ramp-swatch"></span><span class="ramp-swatch"></span><span class="ramp-swatch"></span><span class="ramp-swatch"></span><span class="ramp-swatch"></span>
+                <span class="ramp-marker" id="ramp-marker"></span>
+              </div>
+              <div class="ramp-labels"><span>Lower use</span><span>Higher use</span></div>
+              <span class="marker marker--ramp" data-callout="2" aria-hidden="true">2</span>
+            </div>
+            <div class="tile-note-wrap">
+              <p class="tile-note" id="tile-note"><span class="tile-note-label">Template (F&amp;S to complete):</span> Reporting is unavailable because <span class="placeholder">[reason]</span>. Responsible office: <span class="placeholder">[office]</span>. Reporting is expected to resume by <span class="placeholder">[expected date]</span>.</p>
+              <span class="marker marker--note" data-callout="4" aria-hidden="true">4</span>
+            </div>
+          </div>
+
+          <div class="state-toggle" role="group" aria-label="Show tile state">
+            <button class="toggle-btn" type="button" data-state="measured" aria-pressed="false">Measured</button>
+            <button class="toggle-btn" type="button" data-state="partial" aria-pressed="false">Partial</button>
+            <button class="toggle-btn" type="button" data-state="none" aria-pressed="true">No data</button>
+          </div>
+          <p id="live" class="visually-hidden" aria-live="polite">Not metered. No measured value is available. The note below is a template for F&amp;S to complete with the reason, the responsible office, and the date reporting is expected to resume.</p>
+          <figcaption>Proposed tile. Measured and partial states use illustrative values, not NPCF measurements. Numbered markers match the explanations below.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="changes" aria-labelledby="changes-heading">
+      <h2 id="changes-heading">What changed and why</h2>
+      <ol class="callouts">
+        <li>
+          <h3>A “No data” state</h3>
+          <p>A gray, hatched field with a dashed border signals that the value is unavailable, not that performance is good or bad. Because the field carries neither a success color nor a warning color, measurement uncertainty is never turned into a reassuring visual signal.</p>
+          <p class="cite">Source: Delmas et al., “Improving the Credibility of Corporate Sustainability Metrics” (2026), especially its discussion of measurement uncertainty and of when quantitative disclosure should be paused.</p>
+        </li>
+        <li>
+          <h3>A single blue ramp with no green</h3>
+          <p>The ramp encodes one quantity, so a darker blue always means more energy use. This follows the University of Pittsburgh’s energy dashboard, which places energy use intensity on a single yellow-to-red scale; the proposed tile substitutes a ColorBrewer sequential blue and removes green entirely, so that missing information cannot be mistaken for a positive result.</p>
+          <p class="cite">Sources: Pitt Campus-Wide Energy Usage Dashboard; ColorBrewer.</p>
+        </li>
+        <li>
+          <h3>A status tag on every number</h3>
+          <p>Every displayed value is explicitly marked “Measured” or “Partially metered,” and missing data is labeled “Not metered.” These tags replace invalid values such as NaN as well as the silent “Coming Soon...” placeholders.</p>
+          <p class="cite">Implementation note: <code>formatValue()</code> returns “No data” whenever its input is not a finite number, which prevents NaN from ever reaching the interface.</p>
+        </li>
+        <li>
+          <h3>An accountability line</h3>
+          <p>When a reading is unavailable, the tile states why, names the responsible office, and gives the date on which reporting is expected to resume. The gray fields under the “Template” label are deliberate placeholders for F&amp;S to complete, since this proposal does not presume to know the reason for the gap.</p>
+          <p class="cite">Sources: Delmas et al. on credible disclosure under uncertainty; the university’s own reasoning on the iCAP objective 3.4 page, which describes the facility’s energy use, its NSF funding context, and the case for offsets.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why this matters</h2>
+      <ul class="why-list">
+        <li>The 2015 iCAP objective 3.4 committed the university to offsetting all emissions from the National Petascale Computing Facility and its successor facilities. The earlier 2010 objective 21 proposed carbon offsets for massive energy users, but its “Carbon Offsets for Major Users” project was archived while still listed as proposed.</li>
+        <li>The tile that the dashboard’s own configuration labels “Electric (Grid)” is disabled and read “Coming Soon...” in both captures, so the facility’s main load, the supercomputers’ electricity, is not shown; objective 3.4 puts that load at roughly 18% of campus electrical use. On Nov. 15, the 24-hour energy total of 173,494 kBTU was only about a fifth of the facility’s average daily electricity use in FY2019, the latest year posted on the iCAP portal, yet the “-95.4% below” figure built from these incomplete inputs is printed in green.</li>
+        <li>Public reporting should separate measured performance from missing data and make responsibility for each gap visible. Cicco et al. make a related case at the University of Pittsburgh, where evaluating progress on the climate action plan depends on robust, building-level emissions data.</li>
+      </ul>
+      <div class="table-scroll">
+        <table class="captures">
+          <caption>Values transcribed from the two NPCF dashboard captures. Energy and average values come from the “Building Energy (Last 24 Hours)” tile.</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Sept. 23, 2026</th><th scope="col">Nov. 15, 2026</th></tr></thead>
+          <tbody>
+            <tr class="row-key"><th scope="row">Electric (Grid) tile*</th><td>Coming Soon...</td><td>Coming Soon...</td></tr>
+            <tr><th scope="row">Building energy (last 24 hours)</th><td>227,659 kBTU</td><td>173,494 kBTU</td></tr>
+            <tr><th scope="row">Displayed average (last 60 days)</th><td>3,782,722 kBTU</td><td>3,767,302 kBTU</td></tr>
+            <tr><th scope="row">Percentage shown (in green)</th><td>-94.0% below</td><td>-95.4% below</td></tr>
+            <tr><th scope="row">Building demand (now)</th><td>NaN kBTU/hr</td><td>NaN kBTU/hr</td></tr>
+            <tr><th scope="row">Demand comparison shown</th><td>NaN% above</td><td>NaN% above</td></tr>
+            <tr><th scope="row">Displayed demand average (last 30 days)</th><td>14,547 kBTU/hr</td><td>14,730 kBTU/hr</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">These are transcriptions of what the dashboard displayed, not independently validated meter readings. *The captured tile carries no visible label; its “Electric (Grid)” label and disabled setting come from the dashboard’s <a href="https://uesdash.fs.illinois.edu/data_v2/main_config_V4_no_php.json" target="_blank" rel="noopener">configuration file</a> (accessed Dec. 1, 2026), which configures the same tile on the Siebel Center dashboard as an active meter. The FY2019 comparison uses 90,123,012 kWh × 3.412 kBTU/kWh ÷ 365 days ≈ 842,500 kBTU per day.</p>
+
+      <div class="capture-pair">
+        <figure class="capture-thumb">
+          <img src="assets/npcf-2026-09-23.png" width="1456" height="821" loading="lazy" alt="Capture of the NPCF Building Energy Dashboard on September 23, 2026. Two unlabeled gray tiles read “Coming Soon...”. Building Demand shows NaN kBTU/hr and “NaN% above”; Building Energy shows 227,659 kBTU against a 3,782,722 kBTU average, with “-94.0% below” printed in green.">
+          <figcaption>Sept. 23, 2026 capture</figcaption>
+        </figure>
+        <figure class="capture-thumb">
+          <img src="assets/npcf-2026-11-15.png" width="1568" height="727" loading="lazy" alt="The November 15, 2026 capture shown above, repeated here for side-by-side comparison.">
+          <figcaption>Nov. 15, 2026 capture</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="respond" aria-labelledby="respond-heading">
+      <h2 id="respond-heading">Would your team adopt this?</h2>
+      <p>This short feedback form takes about two minutes.</p>
+      <!-- TODO before sending: replace the href below with your Google Form share link. -->
+      <a class="btn-primary" href="https://forms.gle/QRLYfvSfEwAAcjTU7" target="_blank" rel="noopener">Give feedback</a>
+      <p class="small">Prefer email? Contact <a href="mailto:neevm2@illinois.edu">neevm2@illinois.edu</a>.</p>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol class="source-list">
+        <li>“<a href="https://icap.sustainability.illinois.edu/metric/annual-electrical-consumption-petascale-facility" target="_blank" rel="noopener">Annual Electrical Consumption for Petascale Facility</a>.” <em>Illinois Climate Action Plan Portal</em>, University of Illinois Urbana-Champaign, icap.sustainability.illinois.edu/metric/annual-electrical-consumption-petascale-facility. Accessed 23 Sept. 2026.</li>
+        <li>Brewer, Cynthia A., and Mark Harrower. <a href="https://colorbrewer2.org/" target="_blank" rel="noopener"><em>ColorBrewer 2.0</em></a>. The Pennsylvania State University, colorbrewer2.org. Accessed 1 Dec. 2026.</li>
+        <li><a href="https://uesdash.fs.illinois.edu/dashboard.html?building=B1244" target="_blank" rel="noopener"><em>Building Energy Dashboard: National Petascale Computing Facility</em></a>. Facilities &amp; Services, University of Illinois Urbana-Champaign, uesdash.fs.illinois.edu/dashboard.html?building=B1244. Accessed 23 Sept. 2026. Captures taken 23 Sept. and 15 Nov. 2026; <a href="https://uesdash.fs.illinois.edu/data_v2/main_config_V4_no_php.json" target="_blank" rel="noopener">configuration file</a> accessed 1 Dec. 2026.</li>
+        <li><a href="https://uesdash.fs.illinois.edu/dashboard.html?building=B0563" target="_blank" rel="noopener"><em>Building Energy Dashboard: Siebel Center for Computer Science</em></a>. Facilities &amp; Services, University of Illinois Urbana-Champaign, uesdash.fs.illinois.edu/dashboard.html?building=B0563. Accessed 23 Sept. 2026.</li>
+        <li><a href="https://analytics.pitt.edu/t/u/views/Campus-WideEnergyUsageDashboard/PittEnergyUsageDashboard?%3Aembed=y&amp;%3AisGuestRedirectFromVizportal=y" target="_blank" rel="noopener"><em>Campus-Wide Energy Usage Dashboard</em></a>. Pitt Sustainability Dashboards, University of Pittsburgh, analytics.pitt.edu/t/u/views/Campus-WideEnergyUsageDashboard/PittEnergyUsageDashboard. Accessed 1 Dec. 2026.</li>
+        <li>“<a href="https://icap.sustainability.illinois.edu/project/carbon-offsets-major-users-archived" target="_blank" rel="noopener">Carbon Offsets for Major Users [ARCHIVED]</a>.” <em>Illinois Climate Action Plan Portal</em>, University of Illinois Urbana-Champaign, icap.sustainability.illinois.edu/project/carbon-offsets-major-users-archived. Accessed 4 Nov. 2026.</li>
+        <li>Cicco, Isabella Ann, et al. “<a href="https://doi.org/10.1108/IJSHE-03-2025-0239" target="_blank" rel="noopener">Evaluating Progress on the University of Pittsburgh’s Climate Action Plan through Robust GHG Inventory Data on Building Emissions</a>.” <em>International Journal of Sustainability in Higher Education</em>, vol. 27, no. 10, 2026, pp. 1–16, https://doi.org/10.1108/IJSHE-03-2025-0239.</li>
+        <li>Delmas, Magali A., et al. “<a href="https://doi.org/10.5465/amp.2024.0202" target="_blank" rel="noopener">Improving the Credibility of Corporate Sustainability Metrics</a>.” <em>Academy of Management Perspectives</em>, vol. 40, no. 3, Aug. 2026, pp. 447–61, https://doi.org/10.5465/amp.2024.0202.</li>
+        <li>“<a href="https://icap.sustainability.illinois.edu/objectives/34-purchase-offsets-supercomputers" target="_blank" rel="noopener">Key Objective: 3.4 Purchase Offsets for Supercomputers</a>.” <em>Illinois Climate Action Plan Portal</em>, University of Illinois Urbana-Champaign, icap.sustainability.illinois.edu/objectives/34-purchase-offsets-supercomputers. Accessed 11 Nov. 2026.</li>
+        <li>“<a href="https://icap.sustainability.illinois.edu/objectives/21-carbon-offsets-massive-energy-users" target="_blank" rel="noopener">Key Objective: 21. Carbon Offsets for Massive Energy Users</a>.” <em>Illinois Climate Action Plan Portal</em>, University of Illinois Urbana-Champaign, icap.sustainability.illinois.edu/objectives/21-carbon-offsets-massive-energy-users. Accessed 4 Nov. 2026.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Independent student proposal; not affiliated with or endorsed by F&amp;S.</strong></p>
+    <p>Palette adapted from ColorBrewer 2.0 by Cynthia A. Brewer and Mark Harrower. Blue intensity represents energy use; neutral gray hatching represents unavailable data.</p>
+    <p>Prepared by Neev Makin · <a href="mailto:neevm2@illinois.edu">neevm2@illinois.edu</a></p>
+  </footer>
+</body>
+</html>
