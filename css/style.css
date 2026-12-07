@@ -64,6 +64,7 @@ section { padding-block: 42px; border-bottom: 1px solid var(--border); }
 .panel { min-width: 0; margin: 0; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 .panel-heading h3 { margin-bottom: 16px; }
 .panel img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.panel img.crop { margin-top: 12px; }
 figcaption, .small, .cite { color: var(--muted); font-size: .9rem; }
 figcaption { margin-top: 14px; overflow-wrap: anywhere; }
 
